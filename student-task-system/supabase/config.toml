@@ -1,0 +1,24 @@
+# Minimal Supabase CLI config.
+# Replace with your project ref after `npx supabase link --project-ref <ref>`.
+project_id = "student-task-system"
+
+# The functions check the login token THEMSELVES (see _shared/handler.ts),
+# so the gateway check is turned off. This also keeps them working with
+# Supabase's newer publishable keys / asymmetric JWT signing keys.
+[functions.create-task]
+verify_jwt = false
+
+[functions.update-task]
+verify_jwt = false
+
+[functions.toggle-task]
+verify_jwt = false
+
+[functions.delete-task]
+verify_jwt = false
+
+[functions.clear-completed]
+verify_jwt = false
+
+[functions.save-profile]
+verify_jwt = false
