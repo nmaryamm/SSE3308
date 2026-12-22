@@ -1,0 +1,19 @@
+{
+  "name": "student-api",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-22",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "student-db",
+      "database_id": "747db032-735e-4183-be23-53b37e2865a2"
+    }
+  ],
+  // Serve the built React app from the same Worker.
+  // Requests to /api/* go to the Worker code; everything else is the React page.
+  "assets": {
+    "directory": "../frontend/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  }
+}
