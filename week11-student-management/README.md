@@ -72,4 +72,3 @@ npx wrangler deploy                 # deploy the Worker (API + React page)
 6. `db.insert(students).values({...})` is turned into an SQL `INSERT` by Drizzle and executed on D1, which stores the row.
 7. The Worker responds `201 Student added`; React clears the form and calls `loadStudents()` (a `GET`) to re-render the list.
 
-> Note: this is a teaching prototype. There is no authentication, so anyone with the link can add, edit or delete records.
