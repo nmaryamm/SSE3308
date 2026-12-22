@@ -1,8 +1,5 @@
 # Week 11 – Student Management System
 
-SSE3308 Web Application Development – Week 11 Lab
-
-A simple full-stack app built with **React + Vite**, **Cloudflare Workers**, **Cloudflare D1 (SQLite)** and **Drizzle ORM**.
 
 **Live demo:** https://student-api.nurismamaryam02.workers.dev
 
