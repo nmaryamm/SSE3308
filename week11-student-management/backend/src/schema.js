@@ -9,5 +9,5 @@ export const students = sqliteTable("students", {
   name: text("name").notNull(),
   email: text("email").notNull(),
   // Exercise 2: new course column
-  course: text("course").notNull().default("")
+  course: text("course").notNull()
 });

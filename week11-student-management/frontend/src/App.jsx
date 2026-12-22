@@ -109,37 +109,27 @@ function App() {
     setStudents(data);
   }
 
-  function resetForm() {
-    setName("");
-    setEmail("");
-    setCourse("");
-    setEditingId(null);
-  }
-
-  // Handles both Add (POST) and Update (PUT)
-  async function saveStudent(event) {
+  async function addStudent(event) {
     event.preventDefault();
 
-    const isEditing = editingId !== null;
-    const url = isEditing
-      ? `/api/students?id=${editingId}`
-      : "/api/students";
-
-    const response = await fetch(url, {
-      method: isEditing ? "PUT" : "POST",
+    const response = await fetch("/api/students", {
+      method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name, email, course })
     });
 
     if (!response.ok) {
-      alert(isEditing ? "Could not update student" : "Could not add student");
+      alert("Could not add student");
       return;
     }
 
-    resetForm();
+    setName("");
+    setEmail("");
+    setCourse("");
     await loadStudents();
   }
 
+  // Exercise 3: fill the form with the selected student
   function startEdit(student) {
     setEditingId(student.id);
     setName(student.name);
@@ -147,12 +137,38 @@ function App() {
     setCourse(student.course);
   }
 
+  // Exercise 3: clear the form and leave edit mode
+  function cancelEdit() {
+    setEditingId(null);
+    setName("");
+    setEmail("");
+    setCourse("");
+  }
+
+  // Exercise 3: send the changes to the PUT endpoint
+  async function updateStudent(event) {
+    event.preventDefault();
+
+    const response = await fetch(`/api/students?id=${editingId}`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, email, course })
+    });
+
+    if (!response.ok) {
+      alert("Could not update student");
+      return;
+    }
+
+    cancelEdit();
+    await loadStudents();
+  }
+
   async function deleteStudent(id) {
     await fetch(`/api/students?id=${id}`, {
       method: "DELETE"
     });
 
-    if (id === editingId) resetForm();
     await loadStudents();
   }
 
@@ -173,7 +189,7 @@ function App() {
           <h1>Student Management</h1>
         </header>
 
-        <form className="card form" onSubmit={saveStudent}>
+        <form className="card form" onSubmit={isEditing ? updateStudent : addStudent}>
           <label className="field">
             <span className="field-icon">{Icon.user}</span>
             <input
@@ -221,7 +237,7 @@ function App() {
               {isEditing ? "Update Student" : "Add Student"}
             </button>
             {isEditing && (
-              <button type="button" className="btn-ghost" onClick={resetForm}>
+              <button type="button" className="btn-ghost" onClick={cancelEdit}>
                 Cancel
               </button>
             )}

@@ -56,24 +56,16 @@ export default {
         );
       }
 
-      const updated = await db.update(students)
+      await db.update(students)
         .set({
           name: data.name,
           email: data.email,
           course: data.course
         })
-        .where(eq(students.id, id))
-        .returning();
-
-      if (updated.length === 0) {
-        return Response.json(
-          { error: "Student not found" },
-          { status: 404 }
-        );
-      }
+        .where(eq(students.id, id));
 
       return Response.json(
-        { message: "Student updated", student: updated[0] }
+        { message: "Student updated" }
       );
     }
 

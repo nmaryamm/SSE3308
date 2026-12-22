@@ -58,12 +58,13 @@ cd frontend && npm run dev          # http://localhost:5173
 ```bash
 cd backend
 npx wrangler d1 execute student-db --remote --command "CREATE TABLE IF NOT EXISTS students (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL, course TEXT NOT NULL DEFAULT '');"
-npm run deploy   # builds the React app and deploys the Worker
+npm --prefix ../frontend run build   # build the React app
+npx wrangler deploy                 # deploy the Worker (API + React page)
 ```
 
 ## Data flow (Exercise 4)
 
-1. Clicking **Add Student** submits the form; `saveStudent()` calls `event.preventDefault()`.
+1. Clicking **Add Student** submits the form; `addStudent()` calls `event.preventDefault()`.
 2. `fetch()` sends a `POST` to `/api/students` with the name, email and course as JSON.
 3. In development the Vite proxy forwards `/api` to the Worker; in production the same Worker serves both the page and the API.
 4. The Worker's `fetch()` handler sees the `POST`, reads the JSON and validates it (400 if a field is missing).
